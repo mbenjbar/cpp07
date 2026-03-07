@@ -1,18 +1,21 @@
 #include "Iter.hpp"
 
 template <typename T>
-void	add_10(T &element)
+void	add(T &data)
 {
-	element += 10;
+	data += 2;
 }
 
 int main()
 {
-	const int lenght = 4;
-	int array[lenght] = {1, 2, 3, 4};
+	const int lenght = 6;
+	int array[lenght] = {1, 62, 99, 2, 0, 8};
 
-	::iter<int>(array, lenght, add_10);
-
-	for (size_t i = 0; i < lenght; i++)
+	iter(array, lenght, add);
+	int i = 0;
+	while (i < lenght)
+	{
 		std::cout << array[i] << std::endl;
+		i++;
+	}		
 }
